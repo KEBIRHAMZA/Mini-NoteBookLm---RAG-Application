@@ -1,98 +1,98 @@
 # Mini NotebookLM
 
-Mini NotebookLM est une application académique qui aide les étudiants à
-organiser leurs documents de cours et à poser des questions sur leur contenu.
+Mini NotebookLM is an academic application that helps students organize their
+course documents and ask questions about their content.
 
-L'utilisateur crée des carnets, ajoute des fichiers PDF, puis pose des
-questions. Les réponses sont générées uniquement à partir des documents du
-carnet sélectionné et affichent les citations du document et de la page.
+Users create notebooks, add PDF files, and ask questions. Answers are generated
+only from the documents in the selected notebook and include citations with the
+document name and page number.
 
-## Architecture générale
+## General Architecture
 
-Le projet est composé de trois parties qui communiquent avec la même API :
+The project has three parts that communicate with the same API:
 
-### Image d'architecture
+### Architecture Image
 
-![Architecture de Mini NotebookLM](Docs/architechture.png)
+![Mini NotebookLM architecture](Docs/architechture.png)
 
-### Application Web
+### Web Application
 
-- Développée avec React, TypeScript, Vite et Tailwind CSS.
-- Permet de créer des carnets, uploader des PDF et discuter avec les documents.
-- Envoie les requêtes au backend avec Axios.
+- Built with React, TypeScript, Vite, and Tailwind CSS.
+- Allows users to create notebooks, upload PDFs, and chat with documents.
+- Sends requests to the backend with Axios.
 
-### Application Mobile
+### Mobile Application
 
-- Développée avec React Native, Expo et Expo Router.
-- Propose les mêmes fonctions principales que le web.
-- Utilise le même backend FastAPI.
+- Built with React Native, Expo, and Expo Router.
+- Provides the same main functions as the web application.
+- Uses the same FastAPI backend.
 
-### Backend FastAPI
+### FastAPI Backend
 
-- Reçoit les requêtes du web et du mobile.
-- Gère les carnets, les documents, le chat et l'historique.
-- Extrait le texte des PDF page par page.
-- Découpe les textes en chunks avec LangChain ou le chunking natif.
-- Génère les embeddings avec Gemini.
-- Stocke les vecteurs et leurs métadonnées dans ChromaDB.
-- Recherche les passages pertinents avant de générer une réponse.
-- Stocke les carnets et l'historique dans SQLite.
+- Receives requests from the web and mobile applications.
+- Manages notebooks, documents, chat, and history.
+- Extracts PDF text page by page.
+- Splits text into chunks with LangChain or the native chunker.
+- Generates embeddings with Gemini.
+- Stores vectors and metadata in ChromaDB.
+- Searches for relevant passages before generating an answer.
+- Stores notebooks and history in SQLite.
 
-## Flux RAG simple
+## Simple RAG Flow
 
-1. L'utilisateur upload un PDF depuis le web ou le mobile.
-2. FastAPI extrait le texte page par page.
-3. Le texte est découpé en chunks.
-4. Gemini crée les embeddings des chunks.
-5. Les embeddings sont enregistrés dans ChromaDB.
-6. L'utilisateur pose une question.
-7. Gemini transforme la question en embedding.
-8. ChromaDB retrouve les passages les plus proches.
-9. FastAPI envoie ces passages à Gemini avec une consigne stricte.
-10. Gemini produit une réponse fondée sur les documents.
-11. La réponse affiche les citations avec le nom du document et la page.
+1. The user uploads a PDF from the web or mobile application.
+2. FastAPI extracts the text page by page.
+3. The text is split into chunks.
+4. Gemini creates embeddings for the chunks.
+5. The embeddings are saved in ChromaDB.
+6. The user asks a question.
+7. Gemini converts the question into an embedding.
+8. ChromaDB finds the most relevant passages.
+9. FastAPI sends those passages to Gemini with strict instructions.
+10. Gemini produces a document-grounded answer.
+11. The answer includes citations with the document name and page number.
 
-## Fonctionnalités principales
+## Main Features
 
-- Créer, renommer et supprimer des carnets.
-- Ajouter et supprimer des PDF.
-- Consulter les documents d'un carnet.
-- Poser des questions sur les documents.
-- Poser des questions de suivi.
-- Afficher une réponse avec citations.
-- Conserver l'historique des conversations.
-- Refuser une réponse lorsque les documents ne contiennent pas l'information.
+- Create, rename, and delete notebooks.
+- Add and delete PDFs.
+- View the documents in a notebook.
+- Ask questions about documents.
+- Ask follow-up questions.
+- Display answers with citations.
+- Keep conversation history.
+- Reject answers when the documents do not contain the requested information.
 
-## Diagrammes
+## Diagrams
 
-### Diagramme de classes
+### Class Diagram
 
-![Diagramme de classes](Docs/ClassDiagram.png)
+![Class diagram](Docs/ClassDiagram.png)
 
-### Diagramme de cas d'utilisation
+### Use Case Diagram
 
-![Diagramme de cas d'utilisation](Docs/usecase.png)
+![Use case diagram](Docs/usecase.png)
 
 ## Technologies
 
-| Partie | Technologies |
+| Part | Technologies |
 |---|---|
 | Web | React, TypeScript, Vite, Tailwind CSS, Axios |
 | Mobile | React Native, Expo, Expo Router, TypeScript |
 | Backend | Python, FastAPI |
-| Découpage | LangChain ou chunking Python natif |
-| IA | Google Gemini |
-| Recherche vectorielle | ChromaDB |
-| Historique | SQLite |
+| Splitting | LangChain or native Python chunking |
+| AI | Google Gemini |
+| Vector search | ChromaDB |
+| History | SQLite |
 
-## Structure du projet
+## Project Structure
 
 ```text
 RAG-lm/
-├── backend/       API FastAPI, RAG et stockage
-├── web/           Application React
-├── mobile/        Application React Native avec Expo
-├── Docs/          Images d'architecture et de diagrammes
-├── DEMARRAGE.md   Instructions de démarrage
+├── backend/       FastAPI API, RAG, and storage
+├── web/           React application
+├── mobile/        React Native application with Expo
+├── Docs/          Architecture and diagram images
+├── DEMARRAGE.md   Startup instructions
 └── README.md
 ```

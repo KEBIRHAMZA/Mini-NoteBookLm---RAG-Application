@@ -1,16 +1,16 @@
-# Démarrer l'application
+# Start the Application
 
-Ouvrir trois terminaux PowerShell dans le dossier du projet :
+Open three PowerShell terminals in the project folder:
 
 ```powershell
 cd D:\MQL\S3\AI\RAG-lm
 ```
 
-Le backend doit rester démarré pendant l'utilisation du web ou du mobile.
+The backend must remain running while you use the web or mobile application.
 
-## 1. Backend (terminal 1)
+## 1. Backend (Terminal 1)
 
-### Première installation
+### Initial Installation
 
 ```powershell
 cd D:\MQL\S3\AI\RAG-lm\backend
@@ -20,19 +20,19 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Ouvrir `backend\.env` et remplacer `GEMINI_API_KEY` par votre clé Gemini.
-Gardez cette clé privée : elle ne doit pas être copiée dans le web ou le mobile.
-Ne recopiez pas `.env.example` si le fichier `.env` existe déjà.
+Open `backend\.env` and replace `GEMINI_API_KEY` with your Gemini API key.
+Keep this key private: it must not be copied into the web or mobile
+application. Do not copy `.env.example` again if `.env` already exists.
 
-Le fichier contient aussi `USE_LANGCHAIN_CHUNKING=true`. Cette option active
-LangChain pour le découpage des PDF et la conservation des pages sources.
-Conservez `true` pour utiliser LangChain ; passez à `false` pour revenir au
-decoupage natif sans modifier les autres fonctionnalités.
+The file also contains `USE_LANGCHAIN_CHUNKING=true`. This option enables
+LangChain for PDF chunking and source-page metadata. Keep it set to `true` to
+use LangChain, or set it to `false` to use the native chunker without changing
+the other features.
 
-### Démarrer l'API
+### Start the API
 
-Pour le web sur ce PC et l'application Expo sur un téléphone connecté au même
-Wi-Fi :
+For the web application on this PC and an Expo application on a phone connected
+to the same Wi-Fi:
 
 ```powershell
 cd D:\MQL\S3\AI\RAG-lm\backend
@@ -40,14 +40,14 @@ cd D:\MQL\S3\AI\RAG-lm\backend
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Vérifier que l'API répond dans le navigateur :
-<http://127.0.0.1:8000/api/health>. La réponse attendue est
-`{"status":"ok"}`. La documentation interactive est sur
+Check that the API responds in a browser:
+<http://127.0.0.1:8000/api/health>. The expected response is
+`{"status":"ok"}`. Interactive documentation is available at
 <http://127.0.0.1:8000/docs>.
 
-## 2. Web (terminal 2)
+## 2. Web Application (Terminal 2)
 
-### Première installation
+### Initial Installation
 
 ```powershell
 cd D:\MQL\S3\AI\RAG-lm\web
@@ -55,19 +55,18 @@ npm install
 Copy-Item .env.example .env
 ```
 
-### Démarrer
+### Start
 
 ```powershell
 npm run dev
 ```
 
-Ouvrir l'adresse affichée par Vite, généralement
-<http://localhost:5173>. Le web sur le PC utilise par défaut le backend à
-`http://localhost:8000/api`.
+Open the address displayed by Vite, usually <http://localhost:5173>. The web
+application on this PC uses `http://localhost:8000/api` by default.
 
-## 3. Mobile avec Expo (terminal 3)
+## 3. Expo Mobile Application (Terminal 3)
 
-### Première installation
+### Initial Installation
 
 ```powershell
 cd D:\MQL\S3\AI\RAG-lm\mobile
@@ -75,55 +74,52 @@ npm install
 Copy-Item .env.example .env
 ```
 
-### Démarrer sur un téléphone physique
+### Start on a Physical Phone
 
-1. Connecter le téléphone et le PC au même réseau Wi-Fi.
-2. Trouver l'adresse IPv4 actuelle du PC en exécutant `ipconfig`. Repérer
-   **Adresse IPv4** sous l'adaptateur Wi-Fi actif, par exemple `192.168.1.25`.
-3. Modifier `mobile\.env` et remplacer la valeur par l'adresse trouvée :
+1. Connect the phone and PC to the same Wi-Fi network.
+2. Find the PC's current IPv4 address by running `ipconfig`. Locate
+   **IPv4 Address** under the active Wi-Fi adapter, for example
+   `192.168.1.25`.
+3. Edit `mobile\.env` and replace the value with the address found:
 
    ```dotenv
    EXPO_PUBLIC_API_BASE_URL=http://192.168.1.25:8000/api
    ```
 
-4. Démarrer Expo :
+4. Start Expo:
 
    ```powershell
    cd D:\MQL\S3\AI\RAG-lm\mobile
    npm run start -- --lan
    ```
 
-5. Scanner le QR code avec Expo Go. Si Expo ne se connecte pas, vérifier que
-   le téléphone est sur le même Wi-Fi, puis redémarrer Expo après avoir changé
-   `.env`.
+5. Scan the QR code with Expo Go. If Expo cannot connect, verify that the phone
+   is on the same Wi-Fi network, then restart Expo after changing `.env`.
 
-## Si le Wi-Fi a changé
+## After Changing Wi-Fi
 
-Un changement de réseau peut modifier l'adresse IPv4 du PC. Si le mobile affiche
-**Network Error** :
+A network change may update the PC's IPv4 address. If the mobile application
+shows **Network Error**:
 
-1. Reconnecter le PC et le téléphone au nouveau Wi-Fi.
-2. Sur le PC, exécuter `ipconfig` et trouver la nouvelle **Adresse IPv4** de
-   l'adaptateur Wi-Fi connecté.
-3. Mettre à jour `EXPO_PUBLIC_API_BASE_URL` dans `mobile\.env` :
+1. Connect the PC and phone to the new Wi-Fi network.
+2. Run `ipconfig` on the PC and find the new **IPv4 Address** for the active
+   Wi-Fi adapter.
+3. Update `EXPO_PUBLIC_API_BASE_URL` in `mobile\.env`:
 
    ```dotenv
-   EXPO_PUBLIC_API_BASE_URL=http://NOUVELLE-ADRESSE-IP:8000/api
+   EXPO_PUBLIC_API_BASE_URL=http://NEW-IP-ADDRESS:8000/api
    ```
 
-   Exemple : `EXPO_PUBLIC_API_BASE_URL=http://192.168.0.42:8000/api`.
-4. Redémarrer Expo (`Ctrl+C`, puis `npm run start -- --lan`). Garder le backend
-   lancé avec `--host 0.0.0.0`.
-5. Depuis le navigateur du téléphone, ouvrir
-   `http://NOUVELLE-ADRESSE-IP:8000/api/health`. Si cette adresse ne répond
-   pas, autoriser Python ou le port 8000 sur le réseau **privé** dans le
-   pare-feu Windows. Ne désactivez pas le pare-feu.
+   Example:
+   `EXPO_PUBLIC_API_BASE_URL=http://192.168.0.42:8000/api`.
 
-Pour un émulateur Android, l'adresse par défaut `http://10.0.2.2:8000/api`
-convient généralement et ne doit pas être remplacée par l'IP Wi-Fi. Pour le
-web ouvert sur le PC, conservez l'adresse `localhost` par défaut.
+4. Restart Expo (`Ctrl+C`, then `npm run start -- --lan`). Keep the backend
+   running with `--host 0.0.0.0`.
+5. Open `http://NEW-IP-ADDRESS:8000/api/health` from the phone's browser. If
+   it does not respond, allow Python or port 8000 through the Windows firewall
+   on the **Private** network. Do not disable the firewall.
 
-
-mobile : npm run start -- --clear 
-web : npm run dev
-backend : .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 0.0.0.0
+For an Android emulator, the default address
+`http://10.0.2.2:8000/api` usually works and should not be replaced with the
+Wi-Fi IP address. For the web application on the PC, keep the default
+`localhost` address.
