@@ -85,6 +85,49 @@ The project has three parts that communicate with the same API:
 | Vector search | ChromaDB |
 | History | SQLite |
 
+## RAGAS Evaluation
+
+The project includes a standalone RAGAS evaluation for:
+
+- **Context Precision**
+- **Context Recall**
+- **Faithfulness**
+
+The evaluation uses the existing Gemini API key and generation model configured
+in `backend/.env`. The context metrics are LLM-based and do not require an
+embedding model, but the evaluation also passes the existing Gemini embedding
+adapter for configuration reuse.
+
+### Install
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Make sure `backend/.env` contains a valid `GEMINI_API_KEY`.
+
+### Run
+
+```powershell
+cd backend
+python -m evaluation.run_ragas
+```
+
+The small evaluation dataset is in
+`backend/evaluation/ragas_dataset.json`. Each evaluation overwrites the report
+at the project root:
+
+```text
+RAGAS_REPORT.md
+```
+
+The report contains the evaluation date and time, number of questions, metric
+scores from 0 to 1, a short interpretation, and an overall summary. This
+evaluation is independent from the web and mobile applications and does not
+create a dashboard or frontend interface.
+
 ## Project Structure
 
 ```text

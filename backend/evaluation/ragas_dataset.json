@@ -1,0 +1,32 @@
+{
+  "description": "Small RAGAS dataset for context precision and context recall.",
+  "cases": [
+    {
+      "question": "Donner la définition de Big Data.",
+      "retrieved_contexts": [
+        "On parle de Big Data lorsque les capacités d'une seule machine ne suffisent plus à stocker, traiter ou analyser efficacement les données.",
+        "Le temps nécessaire au traitement dépend des besoins de l'application : certaines analyses se font en temps réel, d'autres prennent plusieurs heures."
+      ],
+      "generated_answer": "On parle de Big Data lorsque les capacités d'une seule machine ne suffisent plus à stocker, traiter ou analyser efficacement les données.",
+      "reference_answer": "Big Data désigne une situation où les capacités d'une seule machine ne suffisent plus pour stocker, traiter ou analyser efficacement les données."
+    },
+    {
+      "question": "What are tokens?",
+      "retrieved_contexts": [
+        "Certaines API nécessitent un jeton d'accès pour autoriser la consultation de données.",
+        "Un jeton d'accès est utilisé dans le contexte de l'authentification à une API."
+      ],
+      "generated_answer": "In the API-authentication context, an access token is a token required by some APIs to authorize access to data.",
+      "reference_answer": "An access token is a token required by some APIs to authorize access to data."
+    },
+    {
+      "question": "Quel indicateur clé permet d'évaluer le Big Data ?",
+      "retrieved_contexts": [
+        "Un bon indicateur consiste à comparer la taille des données à la mémoire vive disponible.",
+        "La taille des données doit être comparée à la RAM disponible pour évaluer si une seule machine suffit."
+      ],
+      "generated_answer": "The key indicator is to compare the size of the data with the available RAM.",
+      "reference_answer": "The key indicator is to compare the size of the data with the available RAM."
+    }
+  ]
+}
