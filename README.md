@@ -117,8 +117,10 @@ The mobile `build` command exports an Android JavaScript bundle; it does not
 produce a signed APK. Live PDF ingestion and question answering require a valid
 `GEMINI_API_KEY` in the backend `.env`; automated backend tests mock Gemini.
 
-PDF text is extracted page-by-page and divided into overlapping chunks that
-retain their source page number. Gemini's `gemini-embedding-001` model generates
+PDF text is extracted page-by-page and divided into overlapping chunks with
+LangChain's `CharacterTextSplitter`; LangChain `Document` objects preserve the
+source page metadata. Set `USE_LANGCHAIN_CHUNKING=false` in `backend/.env` to
+use the native chunker instead. Gemini's `gemini-embedding-001` model generates
 batched document embeddings, which are stored with notebook, document, and page
 metadata in ChromaDB. Scanned PDFs without selectable text and password-protected
 PDFs are rejected. Scanned PDFs will need OCR support if that use case is

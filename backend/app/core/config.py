@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     gemini_embedding_model: str = "gemini-embedding-001"
     chunk_size: int = Field(default=1000, gt=0)
     chunk_overlap: int = Field(default=150, ge=0)
+    use_langchain_chunking: bool = True
     max_upload_bytes: int = Field(default=20 * 1024 * 1024, gt=0)
     upload_dir: Path = Path("data/uploads")
     chroma_dir: Path = Path("data/chroma")

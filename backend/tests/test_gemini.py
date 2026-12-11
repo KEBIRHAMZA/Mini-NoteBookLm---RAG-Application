@@ -2,7 +2,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from app.services.gemini import GeminiService
+import httpx
+
+from app.services.gemini import GeminiService, GeminiServiceError
 
 
 class GeminiServiceTests(unittest.TestCase):
@@ -106,6 +108,24 @@ class GeminiServiceTests(unittest.TestCase):
             ["First chunk", "Second chunk"],
         )
         self.assertEqual(call.kwargs["config"].task_type, "RETRIEVAL_DOCUMENT")
+
+    @patch("app.services.gemini.get_settings")
+    @patch("app.services.gemini.genai.Client")
+    def test_embedding_transport_error_is_reported(self, client_factory, settings):
+        settings.return_value = SimpleNamespace(
+            gemini_api_key="test-key",
+            gemini_generation_model="test-generation-model",
+            gemini_embedding_model="test-embedding-model",
+        )
+        client_factory.return_value.models.embed_content.side_effect = (
+            httpx.ConnectError("DNS lookup failed")
+        )
+
+        with self.assertRaises(GeminiServiceError) as raised:
+            GeminiService().embed_query("Course text")
+
+        self.assertIn("Unable to reach Gemini", str(raised.exception))
+        self.assertIsNone(raised.exception.status_code)
 
 
 if __name__ == "__main__":

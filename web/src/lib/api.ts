@@ -82,7 +82,13 @@ export async function askQuestion(
 
 export function getErrorMessage(error: unknown): string {
   if (axios.isAxiosError<{ detail?: string }>(error)) {
-    return error.response?.data?.detail || error.message
+    if (error.response?.data?.detail) {
+      return error.response.data.detail
+    }
+    if (!error.response) {
+      return `Impossible de joindre l'API à ${api.defaults.baseURL}. Vérifiez que le backend est démarré et que l'adresse configurée est correcte.`
+    }
+    return error.message
   }
   return error instanceof Error ? error.message : 'Something went wrong.'
 }

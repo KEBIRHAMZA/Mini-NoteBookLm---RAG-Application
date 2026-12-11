@@ -24,6 +24,11 @@ Ouvrir `backend\.env` et remplacer `GEMINI_API_KEY` par votre clé Gemini.
 Gardez cette clé privée : elle ne doit pas être copiée dans le web ou le mobile.
 Ne recopiez pas `.env.example` si le fichier `.env` existe déjà.
 
+Le fichier contient aussi `USE_LANGCHAIN_CHUNKING=true`. Cette option active
+LangChain pour le découpage des PDF et la conservation des pages sources.
+Conservez `true` pour utiliser LangChain ; passez à `false` pour revenir au
+decoupage natif sans modifier les autres fonctionnalités.
+
 ### Démarrer l'API
 
 Pour le web sur ce PC et l'application Expo sur un téléphone connecté au même

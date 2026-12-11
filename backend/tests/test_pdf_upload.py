@@ -9,6 +9,8 @@ import pymupdf
 
 from app.core.config import Settings
 from app.main import app
+from app.services.chunking import DocumentChunk
+from app.services.pdf_processing import extract_and_chunk_pdf
 
 
 def create_pdf() -> bytes:
@@ -73,6 +75,33 @@ class PDFUploadTests(unittest.IsolatedAsyncioTestCase):
                 / f"{payload['document_id']}.pdf"
             )
             self.assertTrue(stored_pdf.is_file())
+
+    def test_native_chunker_can_be_selected_without_langchain(self):
+        native_chunk = DocumentChunk(
+            text="Native chunk",
+            page_number=1,
+            chunk_index=0,
+        )
+        with (
+            patch(
+                "app.services.pdf_processing.chunk_pages",
+                return_value=[native_chunk],
+            ) as native_chunker,
+            patch(
+                "app.services.pdf_processing.chunk_pages_with_langchain",
+            ) as langchain_chunker,
+        ):
+            page_count, chunks = extract_and_chunk_pdf(
+                create_pdf(),
+                chunk_size=12,
+                chunk_overlap=2,
+                use_langchain_chunking=False,
+            )
+
+        self.assertEqual(page_count, 1)
+        self.assertEqual(chunks, [native_chunk])
+        native_chunker.assert_called_once()
+        langchain_chunker.assert_not_called()
 
     async def test_rejects_non_pdf_extension(self):
         with tempfile.TemporaryDirectory() as temp_dir:

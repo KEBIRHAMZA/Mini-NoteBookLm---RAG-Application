@@ -1,3 +1,4 @@
+import httpx
 from google import genai
 from google.genai import types
 from google.genai.errors import APIError
@@ -47,6 +48,11 @@ class GeminiService:
                 f"Gemini generation failed: {error.message}",
                 status_code=error.code,
             ) from error
+        except httpx.TransportError as error:
+            raise GeminiServiceError(
+                "Unable to reach Gemini for text generation. "
+                "Check the internet connection, DNS, proxy, and firewall."
+            ) from error
 
         if not response.text:
             raise GeminiServiceError("Gemini returned an empty response.")
@@ -85,6 +91,11 @@ class GeminiService:
             raise GeminiServiceError(
                 f"Gemini embedding failed: {error.message}",
                 status_code=error.code,
+            ) from error
+        except httpx.TransportError as error:
+            raise GeminiServiceError(
+                "Unable to reach Gemini for embeddings. "
+                "Check the internet connection, DNS, proxy, and firewall."
             ) from error
 
         if not response.embeddings or any(

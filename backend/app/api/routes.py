@@ -195,6 +195,7 @@ def upload_document(
             pdf_bytes,
             chunk_size=settings.chunk_size,
             chunk_overlap=settings.chunk_overlap,
+            use_langchain_chunking=settings.use_langchain_chunking,
         )
     except PDFProcessingError as error:
         raise HTTPException(
