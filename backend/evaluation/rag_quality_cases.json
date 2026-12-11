@@ -1,0 +1,42 @@
+{
+  "description": "Small quality benchmark for the local Big Data course notebook.",
+  "cases": [
+    {
+      "id": "big-data-definition",
+      "question": "Donner la définition de Big Data",
+      "answerable": true,
+      "expected_pages": [12, 15]
+    },
+    {
+      "id": "volume-velocity-comparison",
+      "question": "Compare volume and velocity in Big Data",
+      "answerable": true,
+      "expected_pages": [15, 16, 17]
+    },
+    {
+      "id": "api-access-token",
+      "question": "What are tokens?",
+      "answerable": true,
+      "expected_pages": [29]
+    },
+    {
+      "id": "unsupported-react",
+      "question": "Donner moi le résumé de React",
+      "answerable": false,
+      "expected_pages": []
+    },
+    {
+      "id": "follow-up-ram-indicator",
+      "question": "Explique cet indicateur plus en détail",
+      "answerable": true,
+      "expected_pages": [12],
+      "history": [
+        {
+          "question": "Quel indicateur le cours recommande-t-il pour évaluer le Big Data ?",
+          "answer": "Il conseille de comparer la taille des données à la RAM disponible [S1].",
+          "citation_pages": [12]
+        }
+      ]
+    }
+  ]
+}
